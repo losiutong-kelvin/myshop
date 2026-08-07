@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 
-const API_ORIGIN = 'http://localhost:5000';
+const API_ORIGIN = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 const API = `${API_ORIGIN}/api`;
 
 function photoUrl(photo) {

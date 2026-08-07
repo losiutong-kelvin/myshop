@@ -57,6 +57,33 @@ npm start
 
 Open http://localhost:3000 in your browser.
 
+## Deploying to Render
+
+The repo includes a [`render.yaml`](render.yaml) blueprint that deploys both
+services automatically:
+
+| Service           | Type        | URL (free tier)                    |
+| ----------------- | ----------- | ---------------------------------- |
+| `eshop-backend`   | Web Service | `https://eshop-backend.onrender.com` |
+| `eshop-frontend`  | Static Site | `https://eshop-frontend.onrender.com` |
+
+### Steps
+
+1. Push this repository to GitHub (done).
+2. Sign in at https://render.com and click **New + → Blueprint**.
+3. Select the GitHub repo (`losiutong-kelvin/myshop`) and **Apply**.
+4. Render reads `render.yaml`, creates both services, and deploys them.
+
+The frontend build is configured with `REACT_APP_API_URL` pointing at the
+backend service, so the SPA talks to the hosted API. If Render assigns your
+backend a different `onrender.com` subdomain, update that environment variable
+and redeploy the frontend.
+
+> **Note:** Render's free Web Service uses an **ephemeral disk** — the SQLite
+> database (`eshop.db`) is recreated from seed data on every deploy/restart.
+> Any orders/users created on the live site will not persist. That's fine for a
+> demo; for production, swap SQLite for a managed PostgreSQL database.
+
 ## Default Accounts
 
 | Role     | Email             | Password     |

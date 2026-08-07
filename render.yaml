@@ -1,0 +1,26 @@
+# Render blueprint — deploys the VoltShop e-shop (monorepo) with two services:
+#   1. eshop-backend  -> Express + SQLite REST API (Web Service)
+#   2. eshop-frontend -> React SPA (Static Site)
+# On Render: New + -> Blueprint -> select this repository.
+services:
+  - type: web
+    name: eshop-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/products
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0
+
+  - type: web
+    name: eshop-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://eshop-backend.onrender.com
