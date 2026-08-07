@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+frontend/build/
+
+# SQLite database (auto-generated on first start)
+backend/eshop.db
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

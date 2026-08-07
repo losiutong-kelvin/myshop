@@ -1,0 +1,15 @@
+{
+  "name": "eshop-backend",
+  "version": "1.0.0",
+  "description": "Express + SQLite backend for the electronic products e-shop",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.2.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
